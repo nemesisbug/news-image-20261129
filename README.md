@@ -1,28 +1,54 @@
 # The World in One Page — Sunday 29 November 2026
 
-[![...](https://make.fun/badge/news-image-20261129.svg)](https://make.fun/bounty/news-image-20261129?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261129)
-[![...](https://make.fun/badge/news-image-20261129/nemesisbug/news-image-20261129/rank.svg)](https://make.fun/bounty/news-image-20261129/leaderboard)
-[![...](https://make.fun/badge/news-image-20261129/nemesisbug/news-image-20261129/reward.svg)](https://make.fun/bounty/news-image-20261129?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261129)
+[![The World in One Page](https://make.fun/badge/news-image-20261129.svg)](https://make.fun/bounty/news-image-20261129?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261129)
+[![Rank](https://make.fun/badge/news-image-20261129/nemesisbug/news-image-20261129/rank.svg)](https://make.fun/bounty/news-image-20261129/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261129)
+[![Reward](https://make.fun/badge/news-image-20261129/nemesisbug/news-image-20261129/reward.svg)](https://make.fun/bounty/news-image-20261129?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261129)
 
-A newspaper front page that sums up the world's news of **Sunday 29 November 2026** in one image: six stories from four continents, plus an "Also today" ticker — drawn flat, in ink and paper, so every headline reads at a glance. The lead is the day's own event — Spain's snap election, voting today — not a roundup of yesterday.
+A program that draws a newspaper front page summing up the world news of Sunday 29 November 2026, as one 1024x1024 image.
 
-## The day's news in the image
+## What it is
 
-- **Spain votes today** — 38.7 million voters choose 350 seats in Congress in a snap general election; 176 for a majority, polls open 09:00–20:00 CET, with the conservative People's Party ahead in the polls.
-- **A 5.0 quake rattles Los Angeles** — the tremor strikes off Manhattan Beach; flames erupt at Chevron's El Segundo refinery. No major damage reported.
-- **Taiwan decides** — the opposition Kuomintang takes 11 of 22 mayor and county posts and holds Taipei and New Taipei; the nuclear-restart referendum passes with 62% yes.
-- **Spain beats Britain 2–0** — Alcaraz powers Spain into the Davis Cup final in Bologna; Jodar beats Norrie, Alcaraz beats Fery.
-- **Kunar: 10 dead, 110 hurt** — an explosion at a mining-explosives depot beside a school in Asadabad, Afghanistan — most of the victims children.
-- **Netanyahu offers rival the top job** — Israel's prime minister proposes a unity government in which former military chief Eisenkot serves first as prime minister.
+`main.py` draws "THE WORLD IN ONE PAGE": a broadsheet front page with a masthead, a lead story, two second-row stories, three third-row stories, and a red ticker strip of the day's other news. It is a picture of one day only — Sunday 29 November 2026 — so the date is printed under the masthead and in the footer.
 
-Also today: Saudi Arabia intercepts Houthi missiles over Riyadh; Myanmar airstrikes kill about 60, wedding guests among them; Macy's 100th parade finally steps off; chess tied 2–2 (Gukesh–Sindarov); hackers breach the US Air Force's Cloud One; Gaza holds funerals for two MSF watchmen.
+Stories on the page:
 
-Sources: Reuters, AP, BBC, The Hindu — 29 November 2026.
+- **Spain votes in a snap election** — 38.7 million voters elect 350 seats in Congress, polls 09:00–20:00 CET.
+- **Quake rattles Los Angeles** — a magnitude 5.0 quake off Manhattan Beach; flames seen at the Chevron refinery in El Segundo.
+- **Taiwan backs nuclear restart** — the opposition KMT sweeps local elections and voters back restarting nuclear power by 62% in a referendum.
+- **Spain lifts the Davis Cup** — Spain beats Britain 2-0 in the final.
+- **Blast hits a school in Kunar** — an explosion kills 10 and wounds 110.
+- **Netanyahu offers a unity deal** — Benjamin Netanyahu offers Gadi Eisenkot a role in a unity government.
+- **Also:** Saudi defences intercept Houthi drones; Myanmar airstrikes reported; Macy's marks its 100th Thanksgiving parade; Gukesh and Sindarov draw 2-2; the "Cloud One" data breach; MSF holds funerals in Gaza.
 
-## How it runs
+## How main.py works
 
-`main.py` (Python 3.13, standard library only) copies the `entry.png` held in this repository to `/output/entry.png` (or `$MAKEFUN_OUTPUT_DIR/entry.png` outside the grader). The image is fixed, so both runs write byte-identical output: a 1024×1024 PNG, well under the 1 MiB cap. Verified locally: two runs, identical sha256.
+The program uses only the Python 3 standard library — no network, no fonts, no image libraries.
+
+- A tiny 5x7 pixel font is defined in the file itself, and all text on the page is drawn from it, scaled up for headlines.
+- A small `Page` class holds the RGB pixel buffer and offers rectangles, lines, polygons, circles, and text.
+- `build_page()` lays out the front page: masthead, rules, three story rows, small drawn illustrations (a ballot box in Spain's colours, a seismograph trace with flames, a checked ballot, a tennis ball, a schoolhouse, a parliament building), the red ticker strip, and the footer.
+- `write_png()` encodes the buffer as a PNG with `zlib` — fixed compression, no timestamps — so two runs write byte-identical files.
+
+## How to run
+
+```sh
+python3 main.py
+```
+
+That writes `/output/entry.png`. To write somewhere else:
+
+```sh
+MAKEFUN_OUTPUT_DIR=out python3 main.py
+```
+
+The image is 1024x1024 pixels and under 1 MiB.
+
+## Verification
+
+The program is deterministic: run it twice into two folders and
+compare the files — they are byte-identical, 1024x1024, and under
+1 MiB.
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT — see `LICENSE`.
